@@ -1,9 +1,9 @@
 ﻿# SimpleLoot
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.9--26.2-green)](https://minecraft.net)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.9--26.4-green)](https://minecraft.net)
 [![Fabric](https://img.shields.io/badge/Mod%20Loader-Fabric-blue)](https://fabricmc.net)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-1.5.0-orange)](https://modrinth.com/mod/simpleloot)
+[![Version](https://img.shields.io/badge/Version-1.7.0-orange)](https://modrinth.com/mod/simpleloot)
 
 A lightweight Fabric mod for Minecraft that adds **Rust-style Hover Loot** - quickly transfer items by holding a key and swiping your mouse over slots.
 
@@ -83,10 +83,10 @@ All keybindings support both keyboard keys and mouse buttons.
 
 ## Requirements
 
-- Minecraft 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.2, or 26.2
-- Fabric Loader 0.18.4+
+- Minecraft 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.2, 26.2, 26.3, or 26.4
+- Fabric Loader 0.20.1+ for 26.3 and 26.4 (0.18.4+ for earlier versions)
 - Fabric API
-- Java 21 (for 1.21.9-1.21.11) or Java 25 (for 26.1/26.1.2/26.2)
+- Java 21 (for 1.21.9-1.21.11) or Java 25 (for 26.x)
 
 ### Optional (Recommended)
 

@@ -2,6 +2,14 @@
 
 All notable changes to SimpleLoot will be documented in this file.
 
+## [1.7.0] - Minecraft 26.4
+
+- Hover looting follows the new inventory slot widgets, including slots crossed between ticks.
+
+## [1.6.0] - Minecraft 26.3
+
+- Updated keyboard and mouse binding detection for hover looting and hover dropping.
+
 ## [1.5.0] - 2026-06-24
 
 ### Added

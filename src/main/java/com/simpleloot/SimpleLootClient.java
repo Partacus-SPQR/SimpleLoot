@@ -23,7 +23,7 @@ import net.minecraft.client.KeyMapping;
 import com.simpleloot.compat.ScreenCompat;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
+import com.simpleloot.compat.InputCompat;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -70,8 +70,7 @@ public class SimpleLootClient implements ClientModInitializer {
         /*hoverLootKeyBinding = KeyBindingHelper.registerKeyBinding(new KeyMapping(*/
         //?}
                 "key.simpleloot.hover_loot",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,
+                InputConstants.UNKNOWN.getValue(),
                 KEYBIND_CATEGORY
         ));
 
@@ -82,8 +81,7 @@ public class SimpleLootClient implements ClientModInitializer {
         /*hoverDropKeyBinding = KeyBindingHelper.registerKeyBinding(new KeyMapping(*/
         //?}
                 "key.simpleloot.hover_drop",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,
+                InputConstants.UNKNOWN.getValue(),
                 KEYBIND_CATEGORY
         ));
 
@@ -94,8 +92,7 @@ public class SimpleLootClient implements ClientModInitializer {
         /*toggleKeyBinding = KeyBindingHelper.registerKeyBinding(new KeyMapping(*/
         //?}
                 "key.simpleloot.toggle",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,
+                InputConstants.UNKNOWN.getValue(),
                 KEYBIND_CATEGORY
         ));
 
@@ -106,8 +103,7 @@ public class SimpleLootClient implements ClientModInitializer {
         /*configKeyBinding = KeyBindingHelper.registerKeyBinding(new KeyMapping(*/
         //?}
                 "key.simpleloot.config",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,
+                InputConstants.UNKNOWN.getValue(),
                 KEYBIND_CATEGORY
         ));
 
@@ -118,8 +114,7 @@ public class SimpleLootClient implements ClientModInitializer {
         /*reloadConfigKeyBinding = KeyBindingHelper.registerKeyBinding(new KeyMapping(*/
         //?}
                 "key.simpleloot.reload_config",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,
+                InputConstants.UNKNOWN.getValue(),
                 KEYBIND_CATEGORY
         ));
 
@@ -200,17 +195,7 @@ public class SimpleLootClient implements ClientModInitializer {
             return false;
         }
         
-        long windowHandle = client.getWindow().handle();
-        
-        if (boundKey.getType() == InputConstants.Type.KEYSYM) {
-            return GLFW.glfwGetKey(windowHandle, boundKey.getValue()) == GLFW.GLFW_PRESS;
-        }
-        
-        if (boundKey.getType() == InputConstants.Type.MOUSE) {
-            return GLFW.glfwGetMouseButton(windowHandle, boundKey.getValue()) == GLFW.GLFW_PRESS;
-        }
-        
-        return false;
+        return InputCompat.keyDown(client.getWindow(), boundKey);
     }
     
     /**
@@ -238,17 +223,7 @@ public class SimpleLootClient implements ClientModInitializer {
             return false;
         }
         
-        long windowHandle = client.getWindow().handle();
-        
-        if (boundKey.getType() == InputConstants.Type.KEYSYM) {
-            return GLFW.glfwGetKey(windowHandle, boundKey.getValue()) == GLFW.GLFW_PRESS;
-        }
-        
-        if (boundKey.getType() == InputConstants.Type.MOUSE) {
-            return GLFW.glfwGetMouseButton(windowHandle, boundKey.getValue()) == GLFW.GLFW_PRESS;
-        }
-        
-        return false;
+        return InputCompat.keyDown(client.getWindow(), boundKey);
     }
     
     /**

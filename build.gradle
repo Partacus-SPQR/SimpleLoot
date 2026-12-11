@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.15.5'
+    id 'fabric-loom' version '1.19.7'
     id 'maven-publish'
 }
 
@@ -65,19 +65,25 @@ dependencies {
     }
 }
 
+def newTargets = stonecutter.current.version in ["26.3", "26.4"]
+def minimumLoader = newTargets ? project.property('deps.fabric_loader') : '0.16.0'
+def javaVersion = isUnobfuscated ? 25 : 21
+
 processResources {
+    inputs.property "minimumLoader", minimumLoader
+    inputs.property "javaVersion", javaVersion
     inputs.property "version", project.property('mod.version')
     inputs.property "minecraft", stonecutter.current.version
 
     filesMatching("fabric.mod.json") {
         expand(
+            "minimumLoader": minimumLoader,
+            "java_version": javaVersion,
             "version": project.property('mod.version'),
             "minecraft": project.property('mod.mc_dep')
         )
     }
 }
-
-def javaVersion = isUnobfuscated ? 25 : 21
 
 tasks.withType(JavaCompile).configureEach {
     it.options.release = isUnobfuscated ? 25 : 21
@@ -128,4 +134,14 @@ tasks.withType(ProcessResources).configureEach {
 // Handle duplicate entries in source jar
 tasks.withType(Jar).configureEach {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+if (newTargets) {
+    fabricApi.configureTests {
+        createSourceSet = true
+        modId = "simpleloot_test"
+        enableGameTests = false
+        enableClientGameTests = true
+        clearRunDirectory = false
+    }
 }

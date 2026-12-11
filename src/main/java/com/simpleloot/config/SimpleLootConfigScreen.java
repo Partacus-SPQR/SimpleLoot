@@ -1,5 +1,7 @@
 package com.simpleloot.config;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 //? if >=26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?} else {
@@ -388,7 +390,11 @@ public class SimpleLootConfigScreen extends Screen {
             
             // Hide widgets outside visible scroll area
             boolean visible = adjustedY >= scrollAreaTop - 20 && adjustedY < scrollAreaBottom;
+            //? if >=26.4 {
+            /*entry.widget.setVisible(visible);*/
+            //?} else {
             entry.widget.visible = visible;
+            //?}
             entry.widget.active = visible;
         }
     }
@@ -515,7 +521,7 @@ public class SimpleLootConfigScreen extends Screen {
         double mouseX = event.x();
         double mouseY = event.y();
         int button = event.button();
-        if (button == 0 && maxScrollOffset > 0) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT && maxScrollOffset > 0) {
             int scrollbarX = this.width - SCROLLBAR_WIDTH - 4;
             int scrollbarTrackTop = HEADER_HEIGHT;
             int scrollbarTrackBottom = this.height - FOOTER_HEIGHT;
@@ -547,7 +553,7 @@ public class SimpleLootConfigScreen extends Screen {
     
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (event.button() == 0 && isDraggingScrollbar) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && isDraggingScrollbar) {
             isDraggingScrollbar = false;
             return true;
         }
@@ -578,7 +584,13 @@ public class SimpleLootConfigScreen extends Screen {
     // ========================================
     //? if >=26.1 {
     @Override
+    //? if >=26.4 {
+    /*public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();*/
+    //?} else {
     public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    //?}
         // Dark background
         context.fillGradient(0, 0, this.width, this.height, 0xC0101010, 0xD0101010);
         
@@ -592,7 +604,11 @@ public class SimpleLootConfigScreen extends Screen {
         
         // Render ONLY scrollable widgets (not footer buttons)
         for (WidgetEntry entry : scrollableWidgets) {
+            //? if >=26.4 {
+            /*entry.widget.extractRenderState(context);*/
+            //?} else {
             entry.widget.extractRenderState(context, mouseX, mouseY, delta);
+            //?}
         }
         
         // Disable scissor
@@ -600,7 +616,11 @@ public class SimpleLootConfigScreen extends Screen {
         
         // Render footer buttons OUTSIDE scissor (so they're not clipped)
         for (AbstractWidget button : footerButtons) {
+            //? if >=26.4 {
+            /*button.extractRenderState(context);*/
+            //?} else {
             button.extractRenderState(context, mouseX, mouseY, delta);
+            //?}
         }
         
         // Draw scrollbar if needed

@@ -10,6 +10,15 @@ public class HandledScreenAccessor {
     
     // Gets the slot at the given screen coordinates.
     public static Slot getSlotAt(AbstractContainerScreen<?> screen, double x, double y) {
+        //? if >=26.4 {
+        /*for (var group : ((HandledScreenMixin) screen).simpleloot$getSlotGroups()) {
+            for (var widget : group.children()) {
+                if (widget.isMouseOver(x, y)) return widget.slot();
+            }
+        }
+        return null;*/
+        //?} else {
         return ((HandledScreenMixin) screen).invokeGetSlotAt(x, y);
+        //?}
     }
 }

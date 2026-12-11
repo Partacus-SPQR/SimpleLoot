@@ -26,7 +26,8 @@ import net.minecraft.world.inventory.ContainerInput;
 //?} else {
 /*import net.minecraft.world.inventory.ClickType;*/
 //?}
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
+import com.simpleloot.compat.InputCompat;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -112,8 +113,8 @@ public class HoverLootHandler {
                     }
                     
                     // Get current mouse position
-                    double mouseX = client.mouseHandler.xpos() * client.getWindow().getGuiScaledWidth() / client.getWindow().getWidth();
-                    double mouseY = client.mouseHandler.ypos() * client.getWindow().getGuiScaledHeight() / client.getWindow().getHeight();
+                    double mouseX = client.mouseHandler.getScaledXPos(client.getWindow());
+                    double mouseY = client.mouseHandler.getScaledYPos(client.getWindow());
                     
                     handleHoverLoot(client, handledScreen, mouseX, mouseY);
                     
@@ -293,11 +294,10 @@ public class HoverLootHandler {
         
         // Check modifier keys
         boolean hoverDropKeyHeld = SimpleLootClient.isHoverDropKeyHeld();
-        long windowHandle = client.getWindow().handle();
-        boolean ctrlHeld = GLFW.glfwGetKey(windowHandle, GLFW.GLFW_KEY_LEFT_CONTROL) == GLFW.GLFW_PRESS ||
-                           GLFW.glfwGetKey(windowHandle, GLFW.GLFW_KEY_RIGHT_CONTROL) == GLFW.GLFW_PRESS;
-        boolean shiftHeld = GLFW.glfwGetKey(windowHandle, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS ||
-                            GLFW.glfwGetKey(windowHandle, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+        boolean ctrlHeld = InputCompat.keyboardDown(client.getWindow(), InputConstants.KEY_LCONTROL)
+                || InputCompat.keyboardDown(client.getWindow(), InputConstants.KEY_RCONTROL);
+        boolean shiftHeld = InputCompat.keyboardDown(client.getWindow(), InputConstants.KEY_LSHIFT)
+                || InputCompat.keyboardDown(client.getWindow(), InputConstants.KEY_RSHIFT);
         
         // Determine the operation mode
         // Drop mode: Ctrl + hover OR dedicated hover drop key
